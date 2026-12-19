@@ -1,0 +1,9 @@
+{
+  "id": "shortcode-renderer",
+  "name": "Shortcode Renderer",
+  "version": "1.1.1",
+  "minAppVersion": "1.4.4",
+  "description": "Displays Hugo shortcode tags as clean styled terms in Reading view and Live Preview, showing the raw syntax only when the cursor is in the tag.",
+  "author": "Scott Larson",
+  "isDesktopOnly": false
+}

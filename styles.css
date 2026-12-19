@@ -1,0 +1,5 @@
+.shortcode-term {
+  border-bottom: 1px dashed var(--text-muted);
+  color: var(--text-normal);
+  cursor: help;
+}
