@@ -1,5 +1,146 @@
 .shortcode-term {
-  border-bottom: 1px dashed var(--text-muted);
-  color: var(--text-normal);
+  color: var(--shortcode-term-color, var(--text-normal));
   cursor: help;
+  text-decoration-line: underline;
+  text-decoration-color: var(
+    --shortcode-underline-color,
+    var(--shortcode-term-color, var(--text-muted))
+  );
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.shortcode-term.is-underline-dashed { text-decoration-style: dashed; }
+.shortcode-term.is-underline-dotted { text-decoration-style: dotted; }
+.shortcode-term.is-underline-solid { text-decoration-style: solid; }
+.shortcode-term.is-underline-wavy { text-decoration-style: wavy; }
+.shortcode-term.is-underline-none { text-decoration-line: none; }
+.shortcode-term.is-text-bold, .shortcode-term.is-text-bold-italic { font-weight: var(--font-bold); }
+.shortcode-term.is-text-italic, .shortcode-term.is-text-bold-italic { font-style: italic; }
+
+.shortcode-block {
+  border: 1px solid var(--background-modifier-border);
+  border-left: 3px solid var(--text-accent);
+  border-radius: var(--radius-s);
+  background: var(--code-background);
+  cursor: text;
+}
+
+.shortcode-block-header {
+  padding: var(--size-4-1) var(--size-4-3);
+  border-bottom: 1px solid var(--background-modifier-border);
+  color: var(--text-accent);
+  font-family: var(--font-monospace);
+  font-size: var(--font-ui-small);
+  display: flex;
+  align-items: center;
+  gap: var(--size-4-2);
+  cursor: pointer;
+  user-select: none;
+}
+
+.shortcode-block-icon {
+  display: flex;
+  flex-shrink: 0;
+}
+
+.shortcode-block-icon + span {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.shortcode-block.is-collapsed .shortcode-block-header {
+  border-bottom: none;
+}
+
+.shortcode-block.is-collapsed pre {
+  display: none;
+}
+
+.shortcode-block pre {
+  margin: 0;
+  padding: var(--size-4-2) var(--size-4-3);
+  white-space: pre-wrap;
+}
+
+.shortcode-block-hidden {
+  display: none;
+}
+
+.shortcode-block-header::after {
+  content: "shortcode";
+  flex-shrink: 0;
+  white-space: nowrap;
+  margin-left: auto;
+  color: var(--text-faint);
+}
+
+.shortcode-block-footer {
+  padding: var(--size-4-1) var(--size-4-3);
+  border-top: 1px solid var(--background-modifier-border);
+  color: var(--text-accent);
+  font-family: var(--font-monospace);
+  font-size: var(--font-ui-small);
+}
+
+.shortcode-block.is-collapsed .shortcode-block-footer {
+  display: none;
+}
+
+.shortcode-block pre {
+  position: relative;
+  padding-right: var(--size-4-12);
+}
+
+.shortcode-block button.shortcode-block-copy {
+  position: absolute;
+  top: var(--size-4-1);
+  right: var(--size-4-1);
+  padding: var(--size-4-1);
+  height: auto;
+  background: var(--code-background);
+  box-shadow: none;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.shortcode-settings .setting-item:not(.setting-item-heading) {
+  background: var(--background-secondary);
+  border: none;
+  border-radius: var(--radius-l);
+  padding: var(--size-4-4);
+  margin-bottom: var(--size-4-2);
+}
+
+.shortcode-settings .shortcode-example {
+  flex-wrap: wrap;
+}
+
+.shortcode-settings .shortcode-example .shortcode-block {
+  flex-basis: 100%;
+  margin-top: var(--size-4-3);
+}
+
+.shortcode-settings .shortcode-rule {
+  flex-wrap: wrap;
+  gap: var(--size-4-2);
+}
+
+.shortcode-settings .shortcode-rule .setting-item-control {
+  flex-wrap: wrap;
+  flex-basis: 100%;
+  justify-content: flex-start;
+}
+
+.shortcode-color-row {
+  display: flex;
+  align-items: center;
+  flex-basis: 100%;
+  gap: var(--size-4-2);
+}
+
+.shortcode-color-row > span {
+  min-width: 9em;
 }
